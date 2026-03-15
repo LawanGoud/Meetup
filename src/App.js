@@ -1,5 +1,5 @@
 import {Component} from 'react'
-import {BrowserRouter, Switch, Route} from 'react-router-dom'
+import {Switch, Route} from 'react-router-dom'
 
 import Home from './components/Home'
 import Register from './components/Register'
@@ -60,13 +60,11 @@ class App extends Component {
           topicsList,
         }}
       >
-        <BrowserRouter>
-          <Switch>
-            <Route exact path="/" component={Home} />
-            <Route path="/register" component={Register} />
-            <Route component={NotFound} />
-          </Switch>
-        </BrowserRouter>
+        <Switch>
+          <Route exact path="/" component={Home} />
+          <Route path="/register" component={Register} />
+          <Route component={NotFound} />
+        </Switch>
       </MeetupContext.Provider>
     )
   }
